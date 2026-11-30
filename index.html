@@ -281,8 +281,8 @@ html[data-theme="light"] .bg3d{background:radial-gradient(70% 45% at 50% -8%,rgb
 html[data-theme="light"] .bg3d__grid{background-image:linear-gradient(rgba(139,106,20,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(139,106,20,.07) 1px,transparent 1px)}
 
 /* ── buttons: thin · rectangular · sharp corners ── */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:40px;padding:.5rem 1.2rem;
-  font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;line-height:1.2;color:var(--bz-ink);
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:34px;padding:.32rem .95rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;color:var(--bz-ink);
   background:var(--bz-grad-gold);border:1px solid var(--bz-gold-deep);border-radius:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;overflow:hidden;
   transition:transform var(--bz-dur) var(--bz-ease),box-shadow var(--bz-dur),filter var(--bz-dur),background-color var(--bz-dur),border-color var(--bz-dur),color var(--bz-dur)}
@@ -292,7 +292,7 @@ html[data-theme="light"] .bg3d__grid{background-image:linear-gradient(rgba(139,1
 .btn--ghost{color:var(--bz-text);background:transparent;border:1px solid var(--bz-border-strong);box-shadow:none}
 .btn--ghost:hover{border-color:var(--bz-gold);color:var(--bz-gold-text);filter:none;box-shadow:none}
 .btn--block{width:100%}
-.btn--sm{min-height:34px;padding:.4rem .95rem;font-size:.7rem}
+.btn--sm{min-height:30px;padding:.28rem .8rem;font-size:.64rem}
 .btn.is-loading .icon,.btn.is-busy .icon{display:none}
 .btn.is-loading::before,.btn.is-busy::before{content:"";width:.95em;height:.95em;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:bz-spin .7s linear infinite}
 .btn.is-busy{pointer-events:none;opacity:.75}
@@ -349,9 +349,9 @@ html[data-theme="light"] .bg3d__grid{background-image:linear-gradient(rgba(139,1
 .form-error{display:none;align-items:center;gap:.5rem;font-size:var(--bz-fs-sm);font-weight:650;color:var(--bz-danger)}
 .form-error.is-visible{display:flex}
 .form-error .icon{width:1em;height:1em}
-.result-form__buttons{display:flex;gap:.55rem}
-.result-form__buttons .result-form__submit{flex:1 1 auto}
-.result-form__buttons #reset-btn{flex:0 0 auto}
+.result-form__buttons{display:flex;justify-content:flex-end;gap:.5rem}
+.result-form__buttons .btn{flex:0 0 auto;min-width:104px}
+.result-form__buttons .result-form__submit{min-width:148px}
 .form-footnote{display:flex;align-items:center;justify-content:center;gap:.45rem;margin-top:.95rem;padding-top:.8rem;border-top:1px solid var(--bz-border);font-size:.7rem;letter-spacing:.04em;color:var(--bz-text-muted);text-align:center}
 .form-footnote .icon{width:.95em;height:.95em;color:var(--bz-gold)}
 
@@ -449,7 +449,7 @@ html[data-theme="light"] .bisep-countdown__label{color:var(--bz-accent-deep)}
 .bisecard__actions{padding:.95rem 1.2rem 1.05rem;background:var(--bz-tint);border-bottom:1px solid var(--bz-border)}
 .bisecard__actions-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 .bisecard__actions-row+.bisecard__actions-row{margin-top:.5rem}
-.bisecard__actions .btn--act{min-height:40px;padding:.4rem .4rem;font-size:.68rem;gap:.4rem;color:var(--bz-text);background:transparent;border:1px solid var(--bz-border-strong);box-shadow:none}
+.bisecard__actions .btn--act{min-height:34px;padding:.3rem .4rem;font-size:.64rem;gap:.4rem;color:var(--bz-text);background:transparent;border:1px solid var(--bz-border-strong);box-shadow:none}
 .bisecard__actions .btn--act .icon{width:1.05em;height:1.05em;color:var(--bz-gold)}
 .bisecard__actions .btn--act:hover{transform:none;filter:none;border-color:var(--bz-gold);background:rgba(212,175,55,.08);box-shadow:none}
 .bisecard__actions .btn--act[data-action="share"]{color:#fff;background:linear-gradient(180deg,#12a877,#0a7a56);border-color:#0a7a56}
@@ -559,7 +559,9 @@ html[data-theme="light"] .bcmp__tablewrap .win{color:var(--bz-accent-deep)}
   .marks th,.marks td{padding:.5rem .55rem;white-space:normal}
   .marks th.col-bar,.marks td.cell-bar{display:none}
   .marks td:nth-child(2){min-width:0}
-  .result-form__buttons .btn{min-height:42px}
+  .result-form__buttons .btn{min-height:36px}
+  .result-form__buttons .btn{min-width:0}
+  .result-form__buttons .result-form__submit{min-width:136px}
 }
 @media (max-width:560px){.footer__line{letter-spacing:.05em;font-size:.64rem}}
 @media (prefers-reduced-motion:reduce){
@@ -631,7 +633,6 @@ html[data-theme="light"] .bcmp__tablewrap .win{color:var(--bz-accent-deep)}
 <header class="site-header site-header--simple" id="site-header">
   <div class="container header-inner header-inner--simple">
     <p class="page-title">
-      <span class="page-title__crest" aria-hidden="true"><svg class="icon"><use href="#i-cap"/></svg></span>
       Board of Intermediate &amp; Secondary Education Peshawar
       <span class="page-title__sub">Online Results System</span>
     </p>
@@ -666,19 +667,15 @@ html[data-theme="light"] .bcmp__tablewrap .win{color:var(--bz-accent-deep)}
               <span id="form-error-text">Please enter a valid roll number (4–10 digits).</span>
             </p>
             <div class="field--full result-form__buttons">
+              <button class="btn btn--ghost" id="reset-btn" type="button">
+                Reset
+              </button>
               <button class="btn result-form__submit" id="submit-btn" type="submit">
                 <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
                 <span id="btn-label">Search Result</span>
               </button>
-              <button class="btn btn--ghost" id="reset-btn" type="button">
-                Reset
-              </button>
             </div>
           </div>
-          <p class="form-footnote">
-            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-            Live board data · secured by strict content-security policy
-          </p>
         </form>
       </div>
     </div>
@@ -1273,6 +1270,7 @@ html[data-theme="light"] .bcmp__tablewrap .win{color:var(--bz-accent-deep)}
     var track = $('#ticker-track');
     if (!track) return;
     var ticker = track.closest('.ticker');
+    ticker.hidden = false;
     var title = (meta && meta.exam_title) || FALLBACK_TITLE;
     var marquee = false;
     var countdownMode = false;
@@ -1292,7 +1290,7 @@ html[data-theme="light"] .bcmp__tablewrap .win{color:var(--bz-accent-deep)}
     } else if (meta && meta.countdown_text) {
       items = ['\u23f3 ' + title + ' \u2014 ' + meta.countdown_text];
     } else {
-      items = [title + ' \u2014 awaiting board announcement'];
+      ticker.hidden = true; track.textContent = ''; return;
     }
 
     track.textContent = '';

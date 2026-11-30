@@ -8,7 +8,7 @@
    ══════════════════════════════════════════════════════════════════ */
 'use strict';
 
-var VERSION = 'bisep-cloud-v6';
+var VERSION = 'bisep-cloud-v7';
 var PRECACHE = [
   './',
   './index.html',
