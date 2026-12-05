@@ -8,13 +8,15 @@
    ══════════════════════════════════════════════════════════════════ */
 'use strict';
 
-var VERSION = 'bisep-cloud-v7';
+var VERSION = 'bisep-cloud-v8';
 var PRECACHE = [
   './',
   './index.html',
   './site.webmanifest',
   './favicon.ico',
   './assets/og-image.png',
+  './assets/fonts/inter-var.woff2',
+  './assets/fonts/playfair-var.woff2',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-512.png',

@@ -17,9 +17,15 @@
       ]
     },
     {
-      "source": "/api/(.*)",
+      "source": "/api/bisep-proxy",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=15, s-maxage=30, stale-while-revalidate=60" }
+      ]
+    },
+    {
+      "source": "/api/report-card-auth",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, must-revalidate" }
       ]
     },
     {

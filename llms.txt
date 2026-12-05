@@ -1,4 +1,4 @@
-# BISE Peshawar Online Results System
+# BISE Peshawar Online Results System — v4 (Report Card + Range + PDF/Excel exports)
 
 > cloud.bisep.edu.pk is an online results portal for the Board of Intermediate & Secondary Education Peshawar (BISE Peshawar). Students check their SSC (9th & 10th class) and HSSC (11th & 12th class) annual and supplementary Peshawar board results by entering their roll number. The site shows the live official exam title from the board, a real-time countdown while results are unpublished, and a full marksheet (candidate information + subject-wise theory/practical marks) the moment results go live.
 
@@ -28,3 +28,18 @@ Both endpoints are read-only and rate-cached to protect the board's servers duri
 - Result classes covered: SSC (9th, 10th) and HSSC (11th, 12th), annual & supplementary
 - Access: free, no registration, no login required
 - Languages: English
+
+> New in v4: the Report Card button on the hero banner opens a password-gated
+> bulk tool for school staff. Enter class (9th/10th/1st Year/2nd Year), exam
+> type (Annual-I/II) and year, then either paste a list of roll numbers or
+> use the Range tab (From roll → To roll, e.g. 356658 → 356800) to fetch
+> every result in between with an 8-way parallel swarm (live progress, up to
+> 500 rolls per range). Results can be downloaded as a styled PDF result
+> gazette, an Excel workbook with every paper's theory/practical marks, or a
+> Combined PDF comparing both classes of the pair (9th+10th / 1st+2nd Year).
+> The password is verified server-side (/api/report-card-auth, timing-safe,
+> rate-limited) and set via the REPORT_CARD_PASSWORD environment variable.
+> The button set on the result card is exactly: Share, Save, Compare — plus
+> Reset and Search Result on the search form and Report Card on the banner.
+> The design is the "Paper & Ink" system (warm paper background, ink
+> borders, coral primary, hard-offset shadows, Inter + Playfair Display).

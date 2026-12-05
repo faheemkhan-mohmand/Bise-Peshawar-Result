@@ -1,15 +1,17 @@
 {
   "name": "bisep-online-results-system",
-  "version": "2.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "BISE Peshawar Online Results System — single-page site + /api/bisep-proxy serverless (Vercel) that fetches live results from cloud.bisep.edu.pk",
+  "description": "BISE Peshawar Online Results System \u2014 single-page site (GHS Paper & Ink design, Report Card bulk tool with Range swarm fetch, PDF/Excel exports) + /api/bisep-proxy & /api/report-card-auth serverless (Vercel)",
   "type": "module",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "start": "node server/bisep-proxy-express.js",
-    "dev": "node server/bisep-proxy-express.js"
+    "dev": "node server/bisep-proxy-express.js",
+    "test:pdf": "node scripts/test-pdf.mjs",
+    "test:xlsx": "node scripts/test-xlsx.mjs"
   },
   "dependencies": {
     "express": "^4.19.2"

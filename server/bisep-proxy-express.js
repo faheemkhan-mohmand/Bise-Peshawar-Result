@@ -1,22 +1,23 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Standalone Express host for the SAME bisep-proxy handler that Vercel runs.
+// Standalone Express host for the SAME handlers that Vercel runs.
 //
 // Use this when your static site lives on cPanel / Apache / NGINX (the zip's
 // .htaccess / nginx-bisep.conf setups) and you cannot run Vercel serverless
 // functions there. Run this on any Node 18+ box, then point the site at it:
 //
 //   1. npm install
-//   2. PORT=8787 node server/bisep-proxy-express.js
+//   2. REPORT_CARD_PASSWORD='your-staff-password' PORT=8787 node server/bisep-proxy-express.js
 //   3. In index.html set:  var BISEP_PROXY_BASE = "https://your-node-host:8787";
 //      (the API is served with permissive CORS, exactly like the Vercel one)
 //
-// The handler is imported UNCHANGED from api/bisep-proxy.js — Express's
-// res.status().json() / req.query surface matches the Vercel signature, so
-// there is zero behavioural difference between the two deployments.
+// The handlers are imported UNCHANGED from api/ — Express's res.status().json()
+// / req.query surface matches the Vercel signature, so there is zero
+// behavioural difference between the two deployments.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import express from "express";
-import handler from "../api/bisep-proxy.js";
+import proxyHandler from "../api/bisep-proxy.js";
+import authHandler from "../api/report-card-auth.js";
 
 const app = express();
 const PORT = process.env.PORT || 8787;
@@ -25,17 +26,24 @@ const PORT = process.env.PORT || 8787;
 app.set("trust proxy", true);
 app.disable("x-powered-by");
 
+// Vercel parses JSON bodies before the handler runs; mirror that for the
+// auth endpoint (the proxy handler never reads a body).
+app.use(express.json({ limit: "16kb" }));
+
 // Same health-check shape as Vercel's root (harmless, useful for uptime pings)
 app.get("/", (_req, res) => {
   res.status(200).json({
     ok: true,
     service: "bisep-proxy (standalone express)",
-    usage: "?mode=current or ?roll=<number>",
+    usage: "?mode=current or ?roll=<number> · POST /api/report-card-auth {password}",
   });
 });
 
 // The proxy — identical contract to Vercel: /api/bisep-proxy
-app.all("/api/bisep-proxy", handler);
+app.all("/api/bisep-proxy", proxyHandler);
+
+// Report Card password gate — identical contract to Vercel
+app.all("/api/report-card-auth", authHandler);
 
 // 404 for everything else
 app.use((_req, res) => {
@@ -45,4 +53,6 @@ app.use((_req, res) => {
 app.listen(PORT, () => {
   console.log("[bisep-proxy] standalone listening on :" + PORT);
   console.log("[bisep-proxy] endpoint: http://localhost:" + PORT + "/api/bisep-proxy?mode=current");
+  console.log("[bisep-proxy] auth:      http://localhost:" + PORT + "/api/report-card-auth");
+  console.log("[bisep-proxy] REPORT_CARD_PASSWORD " + (process.env.REPORT_CARD_PASSWORD ? "is SET" : "NOT set — the Report Card gate answers 'not configured'"));
 });
