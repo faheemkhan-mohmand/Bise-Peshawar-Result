@@ -1,10 +1,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // /api/report-card-auth — server-side password check for the Report Card tool.
 //
-// WHY SERVER-SIDE: a build-time VITE_…_PASSWORD ships in the JS bundle and is
-// readable by anyone opening devtools (the GHS site learned this the hard way
-// — its hardcoded "babikhel#123" was public). The password lives ONLY in the
-// Vercel Environment Variable REPORT_CARD_PASSWORD and is compared here.
+// The canonical variable is REPORT_CARD_PASSWORD. VITE_REPORT_CARD_PASSWORD is
+// accepted as a server-side compatibility alias for existing Vercel settings;
+// it is read only here and must never be referenced by browser-side code.
 //
 // Hardening (GHS "better locked than pretending" principle):
 //   • timingSafeEqual over a SHA-256 of both values → no length/timing leak
@@ -14,7 +13,7 @@
 //   • no CORS (same-origin fetch from index.html); CORS-safe methods only
 //   • responses carry no-store and are tiny JSON { ok: boolean }
 //
-// Env: REPORT_CARD_PASSWORD  (Vercel → Settings → Environment Variables)
+// Env: REPORT_CARD_PASSWORD (preferred) or VITE_REPORT_CARD_PASSWORD (compatibility)
 // When UNSET the endpoint answers { ok: false, configured: false } and the
 // UI shows "This feature is not configured on the server." — exactly like
 // the GHS build-time gate, but the secret never reaches the browser.
@@ -67,8 +66,9 @@ export default async function handler(req, res) {
         .json({ ok: false, error: "Too many attempts. Please wait a few minutes and try again." });
     }
 
-    const expected = process.env.REPORT_CARD_PASSWORD ? sha256(process.env.REPORT_CARD_PASSWORD) : DUMMY;
-    const configured = Boolean(process.env.REPORT_CARD_PASSWORD);
+    const secret = process.env.REPORT_CARD_PASSWORD || process.env.VITE_REPORT_CARD_PASSWORD || "";
+    const expected = secret ? sha256(secret) : DUMMY;
+    const configured = Boolean(secret);
 
     // Body: { password: "..." } (POST) or ?password= (GET fallback).
     let supplied = "";

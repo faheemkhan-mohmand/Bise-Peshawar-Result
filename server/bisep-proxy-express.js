@@ -7,6 +7,7 @@
 //
 //   1. npm install
 //   2. REPORT_CARD_PASSWORD='your-staff-password' PORT=8787 node server/bisep-proxy-express.js
+//      (or use VITE_REPORT_CARD_PASSWORD as a server-side compatibility alias)
 //   3. In index.html set:  var BISEP_PROXY_BASE = "https://your-node-host:8787";
 //      (the API is served with permissive CORS, exactly like the Vercel one)
 //
@@ -54,5 +55,6 @@ app.listen(PORT, () => {
   console.log("[bisep-proxy] standalone listening on :" + PORT);
   console.log("[bisep-proxy] endpoint: http://localhost:" + PORT + "/api/bisep-proxy?mode=current");
   console.log("[bisep-proxy] auth:      http://localhost:" + PORT + "/api/report-card-auth");
-  console.log("[bisep-proxy] REPORT_CARD_PASSWORD " + (process.env.REPORT_CARD_PASSWORD ? "is SET" : "NOT set — the Report Card gate answers 'not configured'"));
+  const reportCardSecret = process.env.REPORT_CARD_PASSWORD || process.env.VITE_REPORT_CARD_PASSWORD;
+  console.log("[bisep-proxy] Report Card password " + (reportCardSecret ? "is SET" : "NOT set — the Report Card gate answers 'not configured'"));
 });
