@@ -488,14 +488,9 @@ html[data-theme="light"] .ticker { background: var(--ink); color: #f8f5f2 }
    The Report Card button is anchored to the banner's BOTTOM EDGE
    (absolute bottom-0 translate-y-1/2) — a premium action pill half-over
    the edge, exactly like the GHS /results page. */
-.hero { position: relative; padding: clamp(1.8rem, 5vw, 3.4rem) 0 calc(clamp(1.6rem, 4vw, 2.6rem) + 1.4rem); }
-.banner {
-  position: relative; overflow: visible;
-  background: var(--gradient-hero);
-  border-bottom: 1.5px solid var(--border);
-  padding: clamp(1.6rem, 4vw, 2.4rem) 1rem calc(clamp(1.4rem, 3.5vw, 2.2rem));
-  text-align: center;
-}
+.hero { position: relative; padding: .9rem 0 .35rem; }
+.hero-tools { display: flex; justify-content: center; }
+.result-section { padding: .8rem 0 2rem; }
 .banner__grid { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(var(--border-soft) 1px, transparent 1.5px); background-size: 22px 22px; opacity: .35 }
 .banner__eyebrow { font-size: .64rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-text) }
 .banner__title { font-family: var(--font-heading); font-size: clamp(1.5rem, 5vw, 2.4rem); font-weight: 700; color: var(--text); margin-top: .4rem; text-wrap: balance }
@@ -503,14 +498,13 @@ html[data-theme="light"] .ticker { background: var(--ink); color: #f8f5f2 }
 .banner__rule::before, .banner__rule::after { content: ""; height: 3px; width: 40px; background: var(--border-soft) }
 .banner__rule span { display: block; width: 10px; height: 10px; background: var(--primary); border: 1.5px solid var(--border); transform: rotate(45deg) }
 .banner__subtitle { font-size: .88rem; color: var(--text-muted); max-width: 52ch; margin: 0 auto }
-.banner__cta { position: absolute; inset-x: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; padding: 0 1rem; transform: translateY(50%) }
 
 /* Report Card button — the GHS ReportCardButton recipe: small rectangle,
    blends with the banner, no shadow (would smear onto the page below the
    edge it sits flush on), white text, FileText icon + chevron. */
 .rc-open-btn {
   display: inline-flex; align-items: center; gap: .4rem;
-  height: 30px; padding: 0 .85rem;
+  min-height: 44px; padding: .45rem 1rem;
   font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
   color: #fff; background: var(--primary-dark);
   border: 1.5px solid var(--border);
@@ -748,9 +742,9 @@ html[data-theme="dark"] .bcmp__tablewrap .win { color: #6ee7b7 }
    "Unlock → Details → Results" · exam selection · roll list or RANGE
    swarm fetch with progress · PDF / Excel / Combined downloads.
    ═════════════════════════════════════════════════════════════════════ */
-.rc { position: fixed; inset: 0; z-index: 210; display: flex; align-items: flex-start; justify-content: center; padding: .8rem; overflow-y: auto }
+.rc { position: fixed; inset: 0; z-index: 210; display: flex; align-items: center; justify-content: center; padding: max(.7rem, env(safe-area-inset-top)) max(.7rem, env(safe-area-inset-right)) max(.7rem, env(safe-area-inset-bottom)) max(.7rem, env(safe-area-inset-left)); overflow: hidden }
 .rc__backdrop { position: fixed; inset: 0; background: rgba(20, 17, 15, .72); animation: bz-fade-in .25s ease both }
-.rc__panel { position: relative; width: 100%; max-width: 640px; margin: 1.2rem 0 3rem; overflow: hidden; animation: bz-card-in .4s var(--ease) both }
+.rc__panel { position: relative; width: 100%; max-width: 640px; max-height: 100%; display: flex; flex-direction: column; margin: 0; overflow: hidden; animation: bz-card-in .4s var(--ease) both }
 .rc__head { display: flex; align-items: center; gap: .75rem; padding: .7rem .9rem; border-bottom: 1.5px solid var(--border); background: var(--primary-soft) }
 .rc__back { width: 34px; height: 34px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--border); background: var(--surface); color: var(--text) }
 .rc__back:hover { color: var(--primary-dark) }
@@ -763,7 +757,7 @@ html[data-theme="dark"] .bcmp__tablewrap .win { color: #6ee7b7 }
 .rc__step.is-current { color: var(--text) }
 .rc__step.is-current .n { border-color: var(--border); background: var(--surface-2) }
 .rc__step-sep { color: var(--border-soft); font-weight: 400 }
-.rc__body { padding: 1.1rem 1.1rem 1.3rem; display: grid; gap: 1rem }
+.rc__body { padding: 1.1rem 1.1rem calc(1.3rem + env(safe-area-inset-bottom)); display: grid; gap: 1rem; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch }
 
 /* stage 1 — password */
 .rc-lock { text-align: center; padding: 1.2rem .5rem .4rem; display: grid; gap: .8rem; justify-items: center }
@@ -852,6 +846,7 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
 .rc-foot .btn { flex: 1 }
 .rc-foot .btn--pdf .icon { color: #E5252A }
 .rc-foot .btn--xls .icon { color: #1D6F42 }
+body.modal-open { overflow: hidden; }
 
 /* ── mobile ── */
 @media (min-width: 640px) {
@@ -863,6 +858,8 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
 @media (max-width: 560px) {
   .container { width: calc(100% - 1.6rem) }
   .site-header { padding: 1.1rem 0 1rem }
+  .hero { padding: .7rem 0 .25rem }
+  .result-section { padding-top: .5rem }
   .bisecard__hero-top { flex-wrap: wrap }
   .bisecard__rollpill { text-align: left }
   .bisecard__info-row { grid-template-columns: 1fr; gap: .1rem; padding: .55rem .8rem }
@@ -881,8 +878,16 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
   .rc-range__vs { padding: 0; text-align: center }
   .rc-stats { grid-template-columns: repeat(2, 1fr) }
   .rc__steps { font-size: .52rem; letter-spacing: .06em }
-  .rc-foot { flex-wrap: wrap }
-  .rc-foot .btn { flex: 1 1 45% }
+  .rc-foot { flex-wrap: wrap; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)) }
+  .rc-foot .btn { flex: 1 1 45%; min-height: 44px }
+  .rc__body { padding: .8rem .75rem calc(.9rem + env(safe-area-inset-bottom)) }
+  .rc__head { gap: .45rem; padding: .6rem .65rem }
+  .rc__step { gap: .2rem }
+  .seg button { min-height: 44px; padding-inline: .12rem; font-size: .58rem; letter-spacing: 0 }
+  .rc-tabs button, .bcmp__panel .btn { min-height: 44px }
+  .bisecard__actions .btn--act { min-height: 44px; font-size: .62rem }
+  .bcmp { padding: max(.5rem, env(safe-area-inset-top)) .5rem max(.5rem, env(safe-area-inset-bottom)) }
+  .bcmp__panel { margin: 0 0 .5rem }
 }
 @media (max-width: 560px) { .footer__line { letter-spacing: .05em; font-size: .64rem } }
 @media (prefers-reduced-motion: reduce) {
@@ -901,7 +906,7 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
   body { background: #fff !important; color: #000 !important }
   .site-header, .ticker, .hero, .toast-region, .site-footer, .bg3d,
   .bisecard__actions, .bcmp, .bz-confetti, .result-form, .bisep-status,
-  .live-pill-wrap, .notfound__direct, .banner__cta, .rc { display: none !important }
+  .live-pill-wrap, .notfound__direct, .hero-tools, .rc { display: none !important }
   main { display: block }
   #result-view { padding: 0 }
   .bisecard, .notfound { background: #fff !important; border: 1px solid #000; box-shadow: none !important; color: #000 !important }
@@ -977,28 +982,18 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
   <h1 class="sr-only">BISE Peshawar Online Results System — SSC &amp; HSSC Result 2026</h1>
 
   <!-- ═════════════════ HERO BANNER (GHS PageBanner premium) + Report Card button ═══════════════ -->
-  <section class="hero" id="home" aria-labelledby="banner-title">
-    <div class="banner">
-      <div class="banner__grid" aria-hidden="true"></div>
-      <div class="container">
-        <p class="banner__eyebrow">BISE Peshawar · Official Result Portal</p>
-        <h2 class="banner__title" id="banner-title">Check Your Examination Result</h2>
-        <div class="banner__rule" aria-hidden="true"><span></span></div>
-        <p class="banner__subtitle">Search your SSC or HSSC roll number, share your result card, compare with a friend — or open the Report Card tool for the whole class.</p>
-      </div>
-      <!-- Report Card button — anchored to the banner's bottom edge -->
-      <div class="banner__cta">
+  <section class="hero" id="home" aria-label="Report Card tools">
+    <div class="container hero-tools">
         <button type="button" class="rc-open-btn" id="rc-open" aria-haspopup="dialog">
           <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
           Report Card
           <svg class="icon" style="opacity:.8" aria-hidden="true"><use href="#i-chev"/></svg>
         </button>
-      </div>
     </div>
   </section>
 
   <!-- ══════════════════════════ RESULT FORM ═══════════════════════ -->
-  <section class="hero" aria-labelledby="form-title" style="padding-top:1.6rem">
+  <section class="result-section" aria-labelledby="form-title">
     <div class="container">
       <div class="result-form-wrap reveal" id="check-result">
         <div class="bisep-status" id="bisep-status" hidden></div>
@@ -3045,8 +3040,13 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
     ta.style.cssText = 'position:fixed;left:-9999px';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { toast('Copy is not available in this browser', 'error'); }
-    ta.remove();
+    try {
+      if (!document.execCommand('copy')) throw new Error('copy failed');
+      done();
+    } catch (e) {
+      toast('Copy is not available in this browser', 'error');
+      throw e;
+    } finally { ta.remove(); }
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -3249,6 +3249,8 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
   var currentResult = null;
   var currentExamKey = FALLBACK_TITLE;
   var searching = false;
+  var bcmpReturnFocus = null;
+  var rcReturnFocus = null;
 
   /* ══════════════════════════════════════════════════════════════════
      ?mode=current — adaptive live poll (unchanged)
@@ -3693,21 +3695,51 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
   function shareCanvas(canvas, fileName, title, shareText) {
     return canvasToBlob(canvas).then(function (blob) {
       var file = new File([blob], fileName, { type: 'image/png' });
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      var fileShare = false;
+      try { fileShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+      if (fileShare) {
         return navigator.share({ files: [file], title: title, text: shareText }).then(function () {
           return 'shared';
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return 'cancelled';
-          return downloadCanvas(canvas, fileName).then(function () { return 'saved'; });
+          return shareTextFallback(title, shareText);
         });
       }
-      return downloadCanvas(canvas, fileName).then(function () { return 'saved'; });
+      return shareTextFallback(title, shareText);
+    });
+  }
+
+  function shareTextFallback(title, text) {
+    if (navigator.share) {
+      return navigator.share({ title: title, text: text, url: SITE_URL }).then(function () {
+        return 'shared';
+      }).catch(function (err) {
+        if (err && err.name === 'AbortError') return 'cancelled';
+        return copyShareText(text);
+      });
+    }
+    return copyShareText(text);
+  }
+
+  function copyShareText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return 'copied'; })
+        .catch(function () { return legacyCopyAsync(text); });
+    }
+    return legacyCopyAsync(text);
+  }
+
+  function legacyCopyAsync(text) {
+    return new Promise(function (resolve, reject) {
+      try { legacyCopy(text, function () { resolve('copied'); }); }
+      catch (e) { reject(e); }
     });
   }
 
   function toastShareOutcome(outcome) {
     if (outcome === 'shared') toast('Result card shared');
     else if (outcome === 'saved') toast('Result card saved to your device');
+    else if (outcome === 'copied') toast('Share details copied to clipboard');
     else if (outcome === 'failed' || outcome == null) toast('Sharing is not available in this browser', 'error');
     /* 'cancelled' — user closed the share sheet; stay silent */
   }
@@ -3739,7 +3771,7 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
     var canvas = drawBiseResultCanvas(result, examTitle);
     return downloadCanvas(canvas, resultFileName(result))
       .then(function () { toastShareOutcome('saved'); })
-      .catch(function () { toastShareOutcome('failed'); });
+      .catch(function () { toast('Could not save the result card in this browser', 'error'); });
   }
 
   /* ── canvas drawing primitives ── */
@@ -4019,6 +4051,7 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
 
   function openCompare() {
     closeCompare();
+    bcmpReturnFocus = document.activeElement;
     var frag = $('#tpl-compare').content.cloneNode(true);
     document.body.appendChild(frag);
     var root = $('.bcmp');
@@ -4033,6 +4066,8 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
     var inputB = root.querySelector('[data-slot="roll-b"]');
     inputA.value = compareCtx.a.roll || '';
     inputB.value = '';
+    document.body.classList.add('modal-open');
+    setTimeout(function () { inputA.focus(); }, 0);
 
     inputA.addEventListener('input', function () {
       inputA.value = inputA.value.replace(/\D/g, '').slice(0, 10);
@@ -4062,6 +4097,9 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
     if (root) root.remove();
     document.removeEventListener('keydown', bcmpEsc);
     compareCtx = null;
+    if (!$('.rc')) document.body.classList.remove('modal-open');
+    if (bcmpReturnFocus && bcmpReturnFocus.isConnected) bcmpReturnFocus.focus({ preventScroll: true });
+    bcmpReturnFocus = null;
   }
 
   function runComparison() {
@@ -4572,8 +4610,15 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
 
   function rcOpen() {
     rcClose();
+    rcReturnFocus = document.activeElement;
     var frag = $('#tpl-rc').content.cloneNode(true);
     document.body.appendChild(frag);
+    var root = $('#rc-root');
+    if (root) root.addEventListener('click', function (e) {
+      var closeTarget = e.target.closest('[data-action="rc-close"]');
+      if (closeTarget) rcClose();
+    });
+    document.body.classList.add('modal-open');
     rcState = {
       stage: (sessionStorage.getItem(RC_SESSION_KEY) === '1') ? 'form' : 'password',
       selection: rcLoadSelection(),
@@ -4596,6 +4641,9 @@ html[data-theme="dark"] .rc-list__status--pass { color: #6ee7b7 } html[data-them
     if (root) root.remove();
     document.removeEventListener('keydown', rcEsc);
     rcState = null;
+    if (!$('.bcmp')) document.body.classList.remove('modal-open');
+    if (rcReturnFocus && rcReturnFocus.isConnected) rcReturnFocus.focus({ preventScroll: true });
+    rcReturnFocus = null;
   }
 
   function rcSetStage(stage) {
